@@ -1,6 +1,6 @@
 <package format="3">
   <name>resource_retriever</name>
-  <version>3.10.2</version>
+  <version>3.9.4</version>
   <description>
    This package retrieves data from url-format files such as http://,
    ftp://, package:// file://, etc., and loads the data into memory.
@@ -24,14 +24,10 @@
   <url type="bugtracker">https://github.com/ros/robot_model/issues</url>
 
   <buildtool_depend>ament_cmake_ros</buildtool_depend>
-  <buildtool_depend>ament_cmake_ros_core</buildtool_depend>
-
-  <build_depend>libcurl-dev</build_depend>
 
   <depend>ament_index_cpp</depend>
   <depend>ament_index_python</depend>
-
-  <exec_depend>libcurl</exec_depend>
+  <depend>libcurl-dev</depend>
 
   <test_depend>ament_cmake_gtest</test_depend>
   <test_depend>ament_cmake_pytest</test_depend>

@@ -2,19 +2,12 @@
 Changelog for package resource_retriever
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-3.10.2 (2026-10-22)
--------------------
-* use libcurl as exec_depend and libcurl-dev as build_depend (`#127 <https://github.com/ros/resource_retriever/issues/127>`_)
-* Contributors: Alejandro Hernández Cordero
-
-3.10.1 (2026-07-09)
--------------------
-* Updated to cpp20 (`#123 <https://github.com/ros/resource_retriever/issues/123>`_)
-* Update cmake_minimum_required version and package version (`#124 <https://github.com/ros/resource_retriever/issues/124>`_)
-* Contributors: Alejandro Hernández Cordero
-
-3.10.0 (2026-05-06)
--------------------
+3.9.4 (2026-12-09)
+------------------
+* Update cmake_minimum_required version and package version (`#124 <https://github.com/ros/resource_retriever/issues/124>`_) (`#125 <https://github.com/ros/resource_retriever/issues/125>`_)
+  (cherry picked from commit b062d5f15131ac3f2f47c095cf650665e9b5bdea)
+  Co-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>
+* Contributors: mergify[bot]
 
 3.9.3 (2026-04-09)
 ------------------

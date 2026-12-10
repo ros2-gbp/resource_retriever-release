@@ -32,8 +32,6 @@
 #include <ios>
 #include <memory>
 #include <string>
-#include <string_view>
-#include <utility>
 #include <vector>
 
 #include "resource_retriever/exception.hpp"
@@ -52,26 +50,32 @@ std::string FilesystemRetriever::name()
 
 bool FilesystemRetriever::can_handle(const std::string & url)
 {
-  return url.starts_with("package://") || url.starts_with("file://");
+  return url.find("package://") == 0 || url.find("file://") == 0;
 }
 
 ResourceSharedPtr FilesystemRetriever::get_shared(const std::string & url)
 {
   // Expand package:// url into file://
-  std::string mod_url = expand_package_url(url);
+  auto mod_url = url;
+  mod_url = expand_package_url(mod_url);
 
-  constexpr std::string_view file_scheme = "file://";
-  if (mod_url.starts_with(file_scheme)) {
-    mod_url.erase(0, file_scheme.length());
+  if (mod_url.find("file://") == 0) {
+    mod_url = mod_url.substr(7);
   }
 
   std::ifstream file(mod_url, std::ios::binary);
-  if (!file.is_open()) {
+  ResourceSharedPtr res {nullptr};
+
+  if (file.is_open()) {
+    // Get the file size
+    std::vector<uint8_t> data(std::istreambuf_iterator<char>(file), {});
+    file.close();
+    res = std::make_shared<Resource>(url, mod_url, data);
+  } else {
     throw Exception(mod_url, "Failed to open file");
   }
 
-  std::vector<uint8_t> data(std::istreambuf_iterator<char>(file), {});
-  return std::make_shared<Resource>(url, std::move(mod_url), std::move(data));
+  return res;
 }
 
 }  // namespace resource_retriever::plugins

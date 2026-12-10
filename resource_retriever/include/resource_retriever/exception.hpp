@@ -31,7 +31,7 @@
 #define RESOURCE_RETRIEVER__EXCEPTION_HPP_
 
 #include <stdexcept>
-#include <string_view>
+#include <string>
 
 #include "resource_retriever/visibility_control.hpp"
 
@@ -41,7 +41,10 @@ class Exception : public std::runtime_error
 {
 public:
   RESOURCE_RETRIEVER_PUBLIC
-  Exception(std::string_view file, std::string_view error_msg);
+  Exception(const std::string & file, const std::string & error_msg)
+  : std::runtime_error("Error retrieving file [" + file + "]: " + error_msg)
+  {
+  }
 };
 }  // namespace resource_retriever
 
